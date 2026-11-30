@@ -1,5 +1,6 @@
 from bubble_sort.bubble_sort import *
 from select_sort.select_sort import *
+from quicksort.quicksort import *
 from utils.num_generator import read_nums
 import time
 
@@ -21,5 +22,6 @@ select_sort(l3)
 print("select sort: ", time.time() - start_time)
 
 start_time = time.time()
-l4.sort()
-print("python sort: ", time.time() - start_time)
+quicksort(l4)
+print("quick sort: ", time.time() - start_time)
+

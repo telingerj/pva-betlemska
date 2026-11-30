@@ -33,9 +33,13 @@ def quicksort_rec(l, left, right):
         while left_pointer < right_pointer and l[right_pointer] > l[pivot_index]:
             right_pointer -= 1
         swap(l, left_pointer, right_pointer)
-    #TODO: dejte pivota na správné místo - mezi obě skupiny
-    swap(l, left_pointer - 1, pivot_index)  # tady opravit
-    pivot_index = left_pointer - 1
+    # prohození pivota
+    if l[pivot_index] > l[left_pointer]:
+        swap(l, pivot_index, left_pointer)
+        pivot_index = left_pointer
+    else:
+        swap(l, pivot_index, left_pointer - 1)
+        pivot_index = left_pointer - 1
     quicksort_rec(l, left, pivot_index - 1)
     quicksort_rec(l, pivot_index + 1, right)
 
