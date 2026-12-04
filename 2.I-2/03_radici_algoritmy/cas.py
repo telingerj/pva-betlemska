@@ -3,6 +3,7 @@ import bubble_sort
 import select_sort
 import insert_sort
 import quciksort
+import mergesort
 import time
 
 
@@ -10,6 +11,7 @@ import time
 l1 = file_write_read.read_nums()
 l2 = l1.copy()
 l3 = l1.copy()
+l4 = l1.copy()
 
 
 zacatek = time.time()
@@ -26,3 +28,8 @@ zacatek = time.time()
 quciksort.quicksort(l3)
 konec = time.time()
 print("čas quicksort:", konec - zacatek, "s")
+
+zacatek = time.time()
+mergesort.merge_sort(l4)
+konec = time.time()
+print("čas mergesort:", konec - zacatek, "s")
